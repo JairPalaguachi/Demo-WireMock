@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/payment"
+  },
+
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds":3000,
+
+    "headers": {
+      "Content-Type": "application/json"
+    },
+
+    "jsonBody": {
+      "status": "APPROVED",
+      "transactionId": "TX-123456",
+      "message": "Payment approved by WireMock"
+    }
+  }
+}
