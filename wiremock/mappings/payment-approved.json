@@ -1,17 +1,18 @@
 {
   "request": {
     "method": "GET",
-    "url": "/payment"
+    "urlPath": "/payment",
+    "queryParameters": {
+      "scenario": {
+        "equalTo": "approved"
+      }
+    }
   },
-
   "response": {
     "status": 200,
-    "fixedDelayMilliseconds":3000,
-
     "headers": {
       "Content-Type": "application/json"
     },
-
     "jsonBody": {
       "status": "APPROVED",
       "transactionId": "TX-123456",

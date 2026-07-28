@@ -10,9 +10,10 @@ services:
 
   backend:
     build: ./backend
-    container_name: backend
     ports:
       - "3001:3001"
+    environment:
+      PAYMENT_URL: http://wiremock:8080/payment
     depends_on:
       - wiremock
 

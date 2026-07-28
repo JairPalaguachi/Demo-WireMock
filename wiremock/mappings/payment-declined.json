@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/payment",
+    "queryParameters": {
+      "scenario": {
+        "equalTo": "declined"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "status": "DECLINED",
+      "transactionId": "TX-654321",
+      "message": "Payment declined by WireMock"
+    }
+  }
+}

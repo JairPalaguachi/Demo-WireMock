@@ -12,7 +12,11 @@ payBtn.addEventListener("click", async () => {
 
     try {
 
-        const response = await fetch(`${BACKEND_URL}/pay`);
+        const scenario = document.getElementById("scenarioSelect").value;
+
+        const response = await fetch(
+            `${BACKEND_URL}/pay?scenario=${scenario}`
+        );
         const data = await response.json();
 
         if (response.ok && data.status === "APPROVED") {

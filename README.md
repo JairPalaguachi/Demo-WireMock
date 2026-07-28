@@ -2,9 +2,9 @@
 
 ## Overview
 
-This project demonstrates how WireMock can be used as a **stubbing tool** during **Top-Down Integration Testing**.
+This project demonstrates how **WireMock** can be used as a **stubbing tool** during **Top-Down Integration Testing**.
 
-Instead of calling a real external service, the backend communicates with a WireMock server that simulates the Payment API.
+Instead of calling a real external payment service, the backend communicates with a WireMock server that simulates different payment scenarios. The project also includes **automated integration tests** using **Jest** and **Supertest** to validate the interaction between the backend and the mocked service.
 
 ---
 
@@ -14,13 +14,13 @@ Instead of calling a real external service, the backend communicates with a Wire
 Browser
    │
    ▼
-Frontend (HTML + JS)
+Frontend (HTML + CSS + JavaScript)
    │
    ▼
 Backend (Node.js + Express)
    │
    ▼
-WireMock (Stub)
+WireMock (Mock Payment API)
 ```
 
 ---
@@ -34,6 +34,8 @@ WireMock (Stub)
 - Express
 - Axios
 - WireMock
+- Jest
+- Supertest
 - Docker
 - Docker Compose
 
@@ -44,8 +46,21 @@ WireMock (Stub)
 ```
 demo-wiremock/
 ├── frontend/
+│
 ├── backend/
+│   ├── app.js
+│   ├── server.js
+│   ├── tests/
+│   │   └── payment.integration.test.js
+│   └── package.json
+│
 ├── wiremock/
+│   └── mappings/
+│       ├── payment-approved.json
+│       ├── payment-declined.json
+│       ├── payment-error.json
+│       └── payment-timeout.json
+│
 ├── docker-compose.yml
 └── README.md
 ```
@@ -55,17 +70,20 @@ demo-wiremock/
 ## Requirements
 
 - Docker Desktop
+- Node.js (only if you want to run the integration tests locally)
 
 Verify the installation:
 
 ```bash
 docker --version
 docker compose version
+node --version
+npm --version
 ```
 
 ---
 
-## Run the project
+## Run the Project
 
 Clone the repository:
 
@@ -75,7 +93,7 @@ git clone https://github.com/YOUR_USERNAME/wiremock-topdown-demo.git
 cd wiremock-topdown-demo
 ```
 
-Build and start the containers:
+Start the application:
 
 ```bash
 docker compose up --build
@@ -83,39 +101,51 @@ docker compose up --build
 
 ---
 
-## Open the application
+## Open the Application
 
-Frontend:
+### Frontend
 
 ```
 http://localhost:3000
 ```
 
-WireMock Admin:
-
-```
-http://localhost:8080/__admin
-```
-
-Backend:
+### Backend
 
 ```
 http://localhost:3001
 ```
 
+### WireMock Admin
+
+```
+http://localhost:8080/__admin
+```
+
 ---
 
-## Demo Scenarios
+# Demo Scenarios
 
-### Scenario 1 – Payment Approved
+The backend accepts a query parameter called `scenario` to simulate different responses from the payment service.
+
+## 1. Approved Payment
+
+Request:
+
+```
+GET /pay?scenario=approved
+```
+
+WireMock Response:
 
 ```json
 {
-  "status": "APPROVED"
+  "status": "APPROVED",
+  "transactionId": "TX-123456",
+  "message": "Payment approved by WireMock"
 }
 ```
 
-Expected result:
+Expected Result:
 
 ```
 Payment Approved
@@ -123,27 +153,25 @@ Payment Approved
 
 ---
 
-### Scenario 2 – Payment Declined
+## 2. Declined Payment
 
-Modify:
-
-```
-wiremock/mappings/payment.json
-```
-
-Replace
+Request:
 
 ```
-APPROVED
+GET /pay?scenario=declined
 ```
 
-with
+WireMock Response:
 
-```
-DECLINED
+```json
+{
+  "status": "DECLINED",
+  "transactionId": "TX-654321",
+  "message": "Payment declined by WireMock"
+}
 ```
 
-Expected result:
+Expected Result:
 
 ```
 Payment Declined
@@ -151,38 +179,88 @@ Payment Declined
 
 ---
 
-### Scenario 3 – Internal Server Error
+## 3. Internal Server Error
 
-Change:
+Request:
+
+```
+GET /pay?scenario=error
+```
+
+WireMock returns:
+
+```
+HTTP 500
+```
+
+Expected Result:
 
 ```json
-"status": 500
-```
-
-Expected result:
-
-```
-Payment service returned an error.
+{
+  "message": "Payment service returned an error."
+}
 ```
 
 ---
 
-### Scenario 4 – Network Delay
+## 4. Network Delay
 
-Add:
+Request:
 
-```json
-"fixedDelayMilliseconds":3000
+```
+GET /pay?scenario=timeout
 ```
 
-Expected result:
+WireMock delays the response by **3 seconds**.
 
-The frontend waits 3 seconds before showing the response.
+Expected Result:
+
+- The frontend waits approximately 3 seconds before displaying the response.
+- The integration test verifies that the delay occurred.
 
 ---
 
-## Why WireMock?
+# Running the Integration Tests
 
-WireMock allows developers to simulate external services that are unavailable, incomplete or unstable.
+The backend includes automated integration tests built with **Jest** and **Supertest**.
 
-This makes it ideal for **Top-Down Integration Testing**, where higher-level modules can be tested before lower-level services are implemented.
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Run all tests:
+
+```bash
+npm test
+```
+
+Expected output:
+
+```
+PASS tests/payment.integration.test.js
+
+✓ GET / should return Backend running
+✓ Approved payment
+✓ Declined payment
+✓ Payment service error
+✓ Payment service should respond after a delay
+
+Test Suites: 1 passed
+Tests:       5 passed
+```
+
+The integration tests verify:
+
+- Backend availability
+- Successful payment
+- Declined payment
+- Payment service error handling
+- Delayed responses
+
+---
+
+## License
+
+This project is intended for educational and demonstration purposes.

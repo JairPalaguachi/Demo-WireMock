@@ -5,44 +5,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WireMock Top-Down Demo</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <div class="card">
+    <div class="card">
 
-            
-            <h1>Shopping Cart</h1>
-       
+        <h1>Shopping Cart</h1>
 
-            <div class="order">
-                <p class="order-id">Order #1001</p>
-                <h2>Gaming Mouse</h2>
-                <div class="price">$50.00</div>
-            </div>
+        <div class="order">
+            <p class="order-id">Order #1001</p>
+            <h2>Gaming Mouse</h2>
+            <div class="price">$50.00</div>
+        </div>
 
-            <div class="service">
-                <span>Payment Service</span>
-                <span class="badge">WireMock Stub</span>
-            </div>
 
-            <button id="payBtn">
-                Pay Now
-            </button>
+        <div class="service">
+            <span>Payment Service</span>
+            <span class="badge">WireMock Stub</span>
+        </div>
 
-            <div id="result" class="result hidden"></div>
+
+        <div class="scenario">
+
+            <label for="scenarioSelect">
+                Test Scenario
+            </label>
+
+            <select id="scenarioSelect">
+
+                <option value="approved">
+                    Payment Approved
+                </option>
+
+                <option value="declined">
+                    Payment Declined
+                </option>
+
+                <option value="error">
+                    Internal Server Error
+                </option>
+
+                <option value="timeout">
+                    Network Delay (3s)
+                </option>
+
+            </select>
 
         </div>
 
+
+        <button id="payBtn">
+            Pay Now
+        </button>
+
+
+        <div id="result" class="result hidden"></div>
+
+
     </div>
 
-    <script src="script.js"></script>
-</body>
+</div>
 
+
+<script src="script.js"></script>
+
+</body>
 </html>
